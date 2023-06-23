@@ -34,3 +34,31 @@ export function getInjectionToken(id: string) {
   return `${INJECTION_TOKEN_PREFIX}::${id}`;
 }
 ```
+
+## Injectable Token decorator
+## Injectable Token options - `injectable-token.options.ts`
+
+```typescript
+export type InjectableTokenOptions = {
+  ids: string[];
+};
+```
+
+## Injectabla Token decorator - `injectable-token.decorator.ts`
+
+
+```typescript
+import { InjectableTokenOptions } from './injectable-token.options.ts';
+import { SetInjectionIds } from './injection.metadata';
+import { getInjectionToken } from './get-injection-token';
+
+export function InjectableToken(options: InjectableTokenOptions): ClassDecorator {
+  const { ids } = options;
+  const InjectionIds = ids.map(getInjectionToken);
+
+  return (target) => {
+    SetInjectionIds(target, InjectionIds);
+    return target;
+  };
+}
+```

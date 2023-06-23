@@ -115,3 +115,53 @@ export class CustomProviderService {
 }
 
 ```
+
+## Custom Provider Module
+
+### Module factory - `custom-provider.module.ts`
+
+```typescript
+import {
+  ClassProvider,
+  DynamicModule,
+  Logger,
+  Module,
+  Provider,
+  Type,
+} from '@nestjs/common';
+import { CustomProviderService } from './custom-provider.service';
+import { GetInjectionIds } from './injection.metadata';
+import { CustomProvider } from './custom.provider';
+
+type CustomProviderModuleOptions = {
+  providers: Array<Type>;
+};
+
+@Module({})
+export class CustomProvideModule {
+  private static readonly logger = new Logger(CustomProvideModule.name);
+
+  public static register(options: CustomProviderModuleOptions): DynamicModule {
+    const providers = new Array<Provider>();
+
+    providers.push(CustomProviderService);
+
+    options.providers.forEach((useClass) => {
+      const ids = GetInjectionIds(useClass);
+      if (ids == undefined) return;
+
+      ids.map(CustomProvider.forClass(useClass)).forEach((provider) => {
+        this.logger.debug(`Register provider for ${provider.provide}`);
+        providers.push(provider);
+      });
+    });
+
+    return {
+      module: CustomProvideModule,
+      global: false,
+      providers,
+      exports: [CustomProviderService],
+    };
+  }
+}
+```

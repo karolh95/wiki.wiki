@@ -86,3 +86,32 @@ export class CustomProvider<T> implements ClassProvider<T> {
 }
 
 ```
+
+## Resolve custom provider
+
+### Custom Provider Service - `custom-provider.service.ts`
+
+```typescript
+import { Injectable } from '@nestjs/common';
+import { ModuleRef } from '@nestjs/core';
+import { getInjectionToken } from './get-injection-token';
+
+@Injectable()
+export class CustomProviderService {
+  constructor(private readonly ref: ModuleRef) {}
+
+  public async getProvier(id: string): Promise<any> {
+    const token = getInjectionToken(id);
+    return this.tryResolveProvider(token);
+  }
+
+  private async tryResolveProvider(token: string) {
+    try {
+      return await this.ref.resolve(token);
+    } catch (error) {
+      throw new Error(`Provider for token "${token}" not found`);
+    }
+  }
+}
+
+```

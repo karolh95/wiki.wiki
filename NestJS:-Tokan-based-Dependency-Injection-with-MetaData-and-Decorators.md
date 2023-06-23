@@ -22,3 +22,15 @@ export function GetInjectionIds(target: any): string[] {
   return Reflect.getMetadata(INJECTION_IDS, target);
 }
 ```
+
+## Injection Token - `get-injection-token.ts`
+
+### Get injection token function
+
+```typescript
+const INJECTION_TOKEN_PREFIX = 'CustomInjectionToken';
+
+export function getInjectionToken(id: string) {
+  return `${INJECTION_TOKEN_PREFIX}::${id}`;
+}
+```

@@ -62,3 +62,27 @@ export function InjectableToken(options: InjectableTokenOptions): ClassDecorator
   };
 }
 ```
+
+## Custom Provider
+
+### Custom Provider - `custom-provider.ts`
+
+```typescript
+import { ClassProvider, Scope, Type } from '@nestjs/common';
+
+export class CustomProvider<T> implements ClassProvider<T> {
+  public readonly scope: Scope;
+
+  private constructor(
+    public readonly useClass: Type<T>,
+    public readonly provide: string,
+  ) {
+    this.scope = Scope.TRANSIENT;
+  }
+
+  public static forClass<T>(useClass: Type<T>) {
+    return (provide: string) => new this(useClass, provide);
+  }
+}
+
+```

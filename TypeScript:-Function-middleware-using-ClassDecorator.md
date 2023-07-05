@@ -35,7 +35,7 @@ function PreBuild(preBuildFn: Build): ClassDecorator {
   return (target) => {
     const build: Build = target.prototype.build;
     function buildFn(this: MyClass, ...args: BuildArgs) {
-      preBuild.apply(this, args);
+      preBuildFn.apply(this, args);
       build.apply(this, args);
     }
 
